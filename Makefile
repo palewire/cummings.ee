@@ -16,6 +16,7 @@ serve:
 lint:
 	pre-commit run --all-files
 
-verify: lint build check-site
+verify: lint build
+	$(MAKE) check-site
 
 .PHONY: build check-site bootstrap serve lint verify

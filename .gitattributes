@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+*.gif binary
+*.ico binary
+*.jpeg binary
+*.jpg binary
+*.png binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+
+# Files that ship in the built site keep their bytes exactly as committed.
+assets/** -text
+_data/** -text
+downloads.html -text

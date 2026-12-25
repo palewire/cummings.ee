@@ -1,0 +1,26 @@
+# See https://pre-commit.com for more information.
+# Poem files and scans are left alone on purpose: spacing in them is part of the poetry.
+exclude: ^(_data/|_workspace/|assets/|downloads\.html$)
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-yaml
+        files: ^\.github/
+      - id: detect-private-key
+      - id: forbid-submodules
+      - id: check-symlinks
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.33.1
+    hooks:
+      - id: zizmor
+        args: [--config, zizmor.yml]

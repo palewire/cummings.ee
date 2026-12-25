@@ -4,18 +4,28 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
-    name: Test 
+    name: Test
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
-
-      - name: Use Node.js 16.x
-        uses: actions/setup-node@v4
+        uses: actions/checkout@v7
         with:
-          node-version: 16
+          persist-credentials: false
+
+      - name: Use Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
 
       - name: Install
         run: npm ci
@@ -23,7 +33,7 @@ jobs:
       - name: Build
         run: make build
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-candidate
-          path:  './docs'
+          path: './docs'

@@ -39,6 +39,9 @@ jobs:
       - name: Build
         run: make build
 
+      - name: Check the built site is complete
+        run: make check-site
+
       - name: Setup Pages
         uses: actions/configure-pages@v6
 

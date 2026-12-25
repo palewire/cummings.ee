@@ -232,24 +232,14 @@ export default {
     createPage('book_list.json.njk', `/downloads/books.json`, {
       text: toJson(bookList.map(escapeObjectValues)),
     });
-    csv.json2csv(bookList, (err, text) => {
-      if (err) {
-        throw err;
-      }
-      createPage('book_list.csv.njk', `/downloads/books.csv`, {
-        text,
-      });
+    createPage('book_list.csv.njk', `/downloads/books.csv`, {
+      text: csv.json2csv(bookList),
     });
     createPage('poem_list.json.njk', `/downloads/poems.json`, {
       text: toJson(poemList),
     });
-    csv.json2csv(poemList, (err, text) => {
-      if (err) {
-        throw err;
-      }
-      createPage('poem_list.csv.njk', `/downloads/poems.csv`, {
-        text,
-      });
+    createPage('poem_list.csv.njk', `/downloads/poems.csv`, {
+      text: csv.json2csv(poemList),
     });
   },
   minifyOptions: { collapseWhitespace: false },

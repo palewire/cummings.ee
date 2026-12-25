@@ -33,6 +33,11 @@ jobs:
         with:
           node-version-file: .nvmrc
 
+      # An image tool builds from source when its download server is down,
+      # and needs this assembler to do it.
+      - name: Install nasm
+        run: sudo apt-get update && sudo apt-get install --yes nasm
+
       - name: Install
         run: npm ci
 

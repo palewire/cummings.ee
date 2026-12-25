@@ -14,6 +14,7 @@ Node version is in `.nvmrc`.
 
 - `make bootstrap` installs dependencies (`npm ci`).
 - `make build` builds the site into `docs/` (ignored by git), the same way the workflows do.
+- `make check-site` checks that the built site has its key pages and at least 850 files. Pull requests run it.
 - `make serve` starts the dev server on localhost:3000.
 - `make lint` runs pre-commit (workflow linting and a few file checks).
 

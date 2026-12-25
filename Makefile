@@ -7,6 +7,9 @@ build:
 bootstrap:
 	npm ci
 
+check-site:
+	./bin/check-site.sh docs
+
 serve:
 	npm run start
 
@@ -14,5 +17,6 @@ lint:
 	pre-commit run --all-files
 
 verify: lint build
+	$(MAKE) check-site
 
-.PHONY: build bootstrap serve lint verify
+.PHONY: build check-site bootstrap serve lint verify

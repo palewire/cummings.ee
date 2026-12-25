@@ -15,6 +15,8 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    # Started by hand or by the auto-merge job too, so never deploy another branch.
+    if: github.ref == 'refs/heads/main'
     permissions:
       contents: read
       pages: write

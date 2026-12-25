@@ -4,4 +4,15 @@ build:
 	touch docs/.nojekyll
 	echo 'encoding: UTF-8' > docs/_config.yml
 
-.PHONY: build
+bootstrap:
+	npm ci
+
+serve:
+	npm run start
+
+lint:
+	pre-commit run --all-files
+
+verify: lint build
+
+.PHONY: build bootstrap serve lint verify
